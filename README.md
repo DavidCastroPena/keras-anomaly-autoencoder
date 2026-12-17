@@ -17,7 +17,7 @@ Busy pedestrian walkways (e.g., university paths, plazas) occasionally see **for
 
 ---
 
-## 🧩 Decision Problem
+## Decision Problem
 
 For each frame:
 - **Binary frame decision:** **Normal** (pedestrians only) vs **Anomalous** (vehicle present).
@@ -31,26 +31,11 @@ This is implemented as **thresholding** an anomaly score:
 
 ## Dataset
 
-We evaluate on the **UCSD Anomaly Detection Dataset (Ped1 & Ped2)**:
+Evaluated on the **UCSD Anomaly Detection Dataset (Ped1 & Ped2)**:
 - Outdoor pedestrian walkway footage at UC San Diego.
 - **Normal:** pedestrians walking.
 - **Anomalies:** bicycles, skateboards, vehicles, or motion in unusual areas.
 - Frame-level ground truth annotations support ROC/PR analysis.
-
----
-
-## 🛠️ Method (Technical Overview)
-
-We wrap a trained **autoencoder (AE)** with additional TensorFlow ops to expose anomaly signals:
-
-- **Reconstruction:** `recon = AE(x)`  
-- **Per-pixel error:** `err = |x - recon|`
-- **Per-image normalization:** `err_norm = err / (max(err) + 1e-8)` → values in `[0,1]`  
-- **Binary pixel mask:** `mask = 1[err_norm ≥ pixel_tau]`
-- **Frame score:** `frame_score = mean((x - recon)²)` (MSE)
-- **Frame flag:** `frame_flag = 1[frame_score ≥ frame_thr]` (optional)
-
-All are packaged in one Keras `Model(inputs, [recon, err_norm, mask, frame_score, frame_flag])`.
 
 ---
 
